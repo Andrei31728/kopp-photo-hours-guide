@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the shared site header and footer in the root layout, with content in separate typed leaf routes so navigation and SEO stay consistent.
+- Store business contact data and metadata helpers in a browser-safe shared module to avoid divergent details across pages.
+- Keep the Three.js sculpture lazy-loaded behind ClientOnly, with capped resolution and offscreen rendering pauses, to preserve SSR safety and mobile performance.
+- Render explicit photo placeholders until authorized originals are supplied; never use unrelated media as café imagery.

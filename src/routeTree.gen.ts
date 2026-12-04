@@ -10,33 +10,74 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CoffeeFoodRouteImport } from './routes/coffee-food'
+import { Route as FindUsRouteImport } from './routes/find-us'
+import { Route as OurStoryRouteImport } from './routes/our-story'
+import { Route as TheSpaceRouteImport } from './routes/the-space'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoffeeFoodRoute = CoffeeFoodRouteImport.update({
+  id: '/coffee-food',
+  path: '/coffee-food',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindUsRoute = FindUsRouteImport.update({
+  id: '/find-us',
+  path: '/find-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurStoryRoute = OurStoryRouteImport.update({
+  id: '/our-story',
+  path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheSpaceRoute = TheSpaceRouteImport.update({
+  id: '/the-space',
+  path: '/the-space',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/coffee-food': typeof CoffeeFoodRoute
+  '/find-us': typeof FindUsRoute
+  '/our-story': typeof OurStoryRoute
+  '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/coffee-food': typeof CoffeeFoodRoute
+  '/find-us': typeof FindUsRoute
+  '/our-story': typeof OurStoryRoute
+  '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/coffee-food': typeof CoffeeFoodRoute
+  '/find-us': typeof FindUsRoute
+  '/our-story': typeof OurStoryRoute
+  '/the-space': typeof TheSpaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/coffee-food' | '/find-us' | '/our-story' | '/the-space'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/coffee-food' | '/find-us' | '/our-story' | '/the-space'
+  id:
+    '__root__' | '/' | '/coffee-food' | '/find-us' | '/our-story' | '/the-space'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CoffeeFoodRoute: typeof CoffeeFoodRoute
+  FindUsRoute: typeof FindUsRoute
+  OurStoryRoute: typeof OurStoryRoute
+  TheSpaceRoute: typeof TheSpaceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +89,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/coffee-food': {
+      id: '/coffee-food'
+      path: '/coffee-food'
+      fullPath: '/coffee-food'
+      preLoaderRoute: typeof CoffeeFoodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-us': {
+      id: '/find-us'
+      path: '/find-us'
+      fullPath: '/find-us'
+      preLoaderRoute: typeof FindUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-story': {
+      id: '/our-story'
+      path: '/our-story'
+      fullPath: '/our-story'
+      preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/the-space': {
+      id: '/the-space'
+      path: '/the-space'
+      fullPath: '/the-space'
+      preLoaderRoute: typeof TheSpaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CoffeeFoodRoute: CoffeeFoodRoute,
+  FindUsRoute: FindUsRoute,
+  OurStoryRoute: OurStoryRoute,
+  TheSpaceRoute: TheSpaceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

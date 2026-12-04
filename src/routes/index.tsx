@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { CoffeeStory, Experience, Hero, Reviews, Story, Visit } from "@/components/kopp/sections";
+import { pageHead } from "@/lib/kopp";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () =>
+    pageHead(
+      "KOPP Specialty Coffee — Bucharest",
+      "A little corner of Cotroceni, made for specialty coffee and slower moments. Visit KOPP at Strada Doctor Joseph Lister 12, Bucharest.",
+    ),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <Experience />
+      <CoffeeStory />
+      <Story />
+      <Reviews />
+      <Visit />
+    </>
   );
 }
